@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siz uchun maxsus sovg'a! 🎁💖</title>
+    <style>
+        body {
+            background: radial-gradient(circle, #ffebee 0%, #fce4ec 100%);
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 15px 50px rgba(255, 64, 129, 0.2);
+            text-align: center;
+            max-width: 420px;
+            width: 90%;
+            border: 3px solid #f8bbd0;
+        }
+
+        .formula {
+            background: #fff5f8;
+            padding: 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            color: #ff4081;
+            margin: 20px 0;
+            font-size: 1.2em;
+            border: 2px dashed #ff80ab;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            margin-top: 30px;
+            height: 60px;
+        }
+
+        button {
+            padding: 12px 35px;
+            font-size: 18px;
+            border-radius: 15px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s ease;
+        }
+
+        #yesBtn {
+            background: linear-gradient(45deg, #ff4081, #ff80ab);
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 64, 129, 0.4);
+        }
+
+        /* 🏃‍♂️ QOCHADIGAN TUGMA 🏃‍♂️ */
+        #noBtn {
+            background-color: #f5f5f5;
+            color: #9e9e9e;
+            position: fixed; /* Ekranda mustaqil harakatlanishi uchun */
+            z-index: 1000;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            justify-content: center;
+            align-items: center;
+            z-index: 10001;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 50px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        #finalMessage {
+            display: none;
+            color: #ad1457;
+            font-size: 24px;
+            font-weight: bold;
+            line-height: 1.5;
+            animation: heartBeat 1.2s infinite;
+        }
+
+        @keyframes heartBeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Sen bilan hayotimning eng chiroyli formulasi topildi 🥰💎</h1>
+        <div class="formula">
+            (Men + Sen)<sup>∞</sup> = Baxtlimiz! ♾️❤️
+        </div>
+        <h3>Meni sevasanmi? 🤔✨</h3>
+        <div class="buttons">
+            <button id="yesBtn">Ha! ❤️</button>
+            <button id="noBtn">Yo'q 😢</button>
+        </div>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div id="questions-part">
+                <h2 id="questionText">Aniq sevasanmi? 🥰💍</h2>
+                <button id="nextBtn" style="background: #ff4081; color: white; padding: 12px 30px; border-radius: 15px; border: none; cursor: pointer; font-weight: bold;">Ha, albatta! ✨</button>
+            </div>
+            <div id="finalMessage">
+                🌹 Azizam, muhabbatimizga 1 yil boʻlgani bilan tabriklayman! 🌹<br><br>
+                Sen mening eng to'g'ri tanlovimsan! ❤️✨💍
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const modal = document.getElementById('modal');
+        const nextBtn = document.getElementById('nextBtn');
+        const questionText = document.getElementById('questionText');
+        const questionsPart = document.getElementById('questions-part');
+        const finalMessage = document.getElementById('finalMessage');
+
+        // Boshlang'ich joylashuvni belgilash 📍
+        function setInitialPosition() {
+            const rect = noBtn.getBoundingClientRect();
+            noBtn.style.left = rect.left + 'px';
+            noBtn.style.top = rect.top + 'px';
+        }
+        window.onload = setInitialPosition;
+
+        // 🏃‍♂️ SAKRAB QOCHISH FUNKSIYASI 🏃‍♂️
+        function moveButton() {
+            const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+            const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+            
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+            
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        // Sichqoncha ustiga kelganda sakrab ketadi 🚀
+        noBtn.addEventListener('mouseover', moveButton);
+        
+        // Klik qilmoqchi bo'lsa ham qochadi 🚫
+        noBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            moveButton();
+        });
+
+        // Mobil qurilmalar uchun (bosganda sakraydi) 📱
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveButton();
+        });
+
+        // ✨ SAVOLLAR ✨
+        let step = 0;
+        const steps = [
+            "Haqiqatdanmi? 😍👑",
+            "Juda-juda sevasanmi? 💖🔥",
+            "Rostdan ham meni tanladingmi? ✨🥰",
+            "Vada berasanmi? 🤝💍"
+        ];
+
+        yesBtn.onclick = () => {
+            modal.style.display = 'flex';
+            noBtn.style.display = 'none'; 
+        };
+
+        nextBtn.onclick = () => {
+            if (step < steps.length) {
+                questionText.innerText = steps[step];
+                step++;
+            } else {
+                questionsPart.style.display = 'none';
+                finalMessage.style.display = 'block';
+            }
+        };
+    </script>
+</body>
+</html>
